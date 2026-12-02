@@ -1,0 +1,11 @@
+1795048245 Loading model
+1795048290 baseline (unpatched) ppl 5.001630528687308 over 16 docs, input_hash fc8c87e14cf43344
+1795048290 Looping through configurations
+1795048371 reproduction check: exp(mean of first 4 batch losses) = 3.9108295166396467, committed 8-doc seed = 3.9108295166396467, delta 0
+1795048371 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'as_is', 'ppl': 5.02157209939187, 'gain_vs_as_is': '', 'paired_ci_low': '', 'paired_ci_high': '', 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 80.9}
+1795048438 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'exact_sm_above', 'ppl': 5.006668019409983, 'gain_vs_as_is': 0.014904079981886476, 'paired_ci_low': 0.0071704479960952305, 'paired_ci_high': 0.024101075010602102, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 66.69}
+1795048490 {'exp_dim': 10, 'sm_anchor': 3, 'mode': 'shift_anchor3', 'ppl': 5.008072136301422, 'gain_vs_as_is': 0.013499963090447764, 'paired_ci_low': 0.006665767954495472, 'paired_ci_high': 0.021966790254965396, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 52.19}
+1795048552 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'edge_sm_above', 'ppl': 83.06127942044839, 'gain_vs_as_is': -78.03970732105651, 'paired_ci_low': -90.52233093364971, 'paired_ci_high': -65.62812268726222, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 61.66}
+1795048610 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'const9_sm_above', 'ppl': 5.976670777012175, 'gain_vs_as_is': -0.9550986776203052, 'paired_ci_low': -1.6135770389300204, 'paired_ci_high': -0.43052468652806386, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 58.13}
+1795048668 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'const10_sm_above', 'ppl': 5.0408496391356215, 'gain_vs_as_is': -0.01927753974375168, 'paired_ci_low': -0.03606012338517495, 'paired_ci_high': -0.007045770906048077, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 58.07}
+1795048668 Saving results to /u/sborges/orig_compare/diag/oor_tail.csv and /u/sborges/orig_compare/diag/oor_tail_stats.csv
