@@ -1,0 +1,5 @@
+1793 bf16 inputs in [-16, -2^-10] written to /u/sborges/orig_compare/near_zero_25115225/near_zero_error.csv
+x = -0.00099945068359375: exact 0.99900, anchor 2 0.96875, anchor 3 0.93750
+anchor 2: worst relative error for x in (-1/16, 0): -0.0303
+anchor 3: worst relative error for x in (-1/16, 0): -0.0616
+identical outputs for x in [-7.5, -1/16]: True

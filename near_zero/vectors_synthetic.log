@@ -1,0 +1,1 @@
+softmax [256, 4096] and silu [64, 11008] vectors written to /u/sborges/orig_compare/near_zero_25115225/golden_vectors_synthetic; both traces are bit-identical to the kernels

@@ -1,0 +1,255 @@
+{
+  "source": {
+    "source": "synthetic",
+    "seed": 0
+  },
+  "code": {
+    "commit": "8c985a3f4d35d231466281d63277d75ba59b262c",
+    "uncommitted_changes": false
+  },
+  "torch": "2.8.0+cu128",
+  "format": {
+    "bin": "raw little-endian, row-major; bf16 stored as its uint16 bit pattern",
+    "hex": "one element per line, two's complement for signed kinds, same order as .bin"
+  },
+  "softmax": {
+    "kernel": "VLPSoftmax",
+    "exp_dim": 10,
+    "max_exp": 2,
+    "min_exp": -7,
+    "slide_width": 8,
+    "group_size": 256,
+    "lut_build": "max",
+    "anchor": 2,
+    "check": {
+      "kernel_output_bit_identical": true
+    },
+    "files": {
+      "x": {
+        "file": "x.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 2,
+        "description": "input scores, one 256-row tile, row-major [rows, keys]"
+      },
+      "row_max": {
+        "file": "row_max.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          1
+        ],
+        "bytes_per_element": 2,
+        "description": "max of each row [rows, 1]"
+      },
+      "x_minus_max": {
+        "file": "x_minus_max.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 2,
+        "description": "x - row_max, computed in bf16"
+      },
+      "raw_exp": {
+        "file": "raw_exp.bin",
+        "kind": "int16",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 2,
+        "description": "exponent e of x_minus_max after mantissa rounding, |d| ~ (1 + m/8) * 2^e; 0 where masked"
+      },
+      "raw_mant": {
+        "file": "raw_mant.bin",
+        "kind": "uint8",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 1,
+        "description": "3-bit mantissa m after round-half-to-even of the 1+3 bit significand"
+      },
+      "lut_row": {
+        "file": "lut_row.bin",
+        "kind": "uint8",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 1,
+        "description": "LUT row after the 8-wide slide clamp (exponent - min_exp)"
+      },
+      "lut_col": {
+        "file": "lut_col.bin",
+        "kind": "uint8",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 1,
+        "description": "LUT column after the slide clamp (mantissa)"
+      },
+      "flags": {
+        "file": "flags.bin",
+        "kind": "uint8",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 1,
+        "description": "bit0: x == row_max (exp_out forced to 1); bit1: exponent above the LUT (exp_out forced to 0); bit2: masked (exp_out forced to 0)"
+      },
+      "exp_out": {
+        "file": "exp_out.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 2,
+        "description": "exp before normalization: lut[lut_row, lut_col] unless a flag overrides it"
+      },
+      "row_sum": {
+        "file": "row_sum.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          1
+        ],
+        "bytes_per_element": 2,
+        "description": "sum of exp_out over each row, bf16 [rows, 1]"
+      },
+      "out": {
+        "file": "out.bin",
+        "kind": "bf16",
+        "shape": [
+          256,
+          4096
+        ],
+        "bytes_per_element": 2,
+        "description": "softmax output: exp_out / row_sum in bf16"
+      },
+      "lut": {
+        "file": "lut.bin",
+        "kind": "bf16",
+        "shape": [
+          10,
+          8
+        ],
+        "bytes_per_element": 2,
+        "description": "[exp_dim, 8] bf16; lut[r, m] = exp(-(1 + m/8) * 2^(min_exp + r)), min_exp -7, max_exp 2"
+      }
+    }
+  },
+  "silu": {
+    "kernel": "VLPSilu",
+    "exp_dim": 10,
+    "max_pos_exp": 2,
+    "max_neg_exp": 2,
+    "pos_min_exp": -7,
+    "neg_min_exp": -7,
+    "slide_width": 8,
+    "group_size": 256,
+    "check": {
+      "kernel_output_bit_identical": true
+    },
+    "files": {
+      "x": {
+        "file": "x.bin",
+        "kind": "bf16",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 2,
+        "description": "input activations (gate_proj output), row-major [tokens, 11008]"
+      },
+      "raw_exp": {
+        "file": "raw_exp.bin",
+        "kind": "int16",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 2,
+        "description": "exponent e after mantissa rounding, |x| ~ (1 + m/8) * 2^e"
+      },
+      "raw_mant": {
+        "file": "raw_mant.bin",
+        "kind": "uint8",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 1,
+        "description": "3-bit mantissa m after round-half-to-even"
+      },
+      "lut_row": {
+        "file": "lut_row.bin",
+        "kind": "uint8",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 1,
+        "description": "row in the positive LUT if x > 0, else in the negative LUT, after the slide clamp"
+      },
+      "lut_col": {
+        "file": "lut_col.bin",
+        "kind": "uint8",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 1,
+        "description": "column (mantissa) after the slide clamp"
+      },
+      "flags": {
+        "file": "flags.bin",
+        "kind": "uint8",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 1,
+        "description": "bit0: x == 0 (out 0); bit1: positive above LUT (out = x); bit2: positive below LUT (out 0); bit3: negative above LUT (out 0); bit4: negative below LUT (out 0); bit5: x < 0 (use neg LUT)"
+      },
+      "out": {
+        "file": "out.bin",
+        "kind": "bf16",
+        "shape": [
+          64,
+          11008
+        ],
+        "bytes_per_element": 2,
+        "description": "SiLU output"
+      },
+      "pos_lut": {
+        "file": "pos_lut.bin",
+        "kind": "bf16",
+        "shape": [
+          10,
+          8
+        ],
+        "bytes_per_element": 2,
+        "description": "[exp_dim, 8] bf16; silu((1 + m/8) * 2^(pos_min_exp + r)), pos_min_exp -7, max_pos_exp 2"
+      },
+      "neg_lut": {
+        "file": "neg_lut.bin",
+        "kind": "bf16",
+        "shape": [
+          10,
+          8
+        ],
+        "bytes_per_element": 2,
+        "description": "[exp_dim, 8] bf16; silu(-(1 + m/8) * 2^(neg_min_exp + r)), neg_min_exp -7, max_neg_exp 2"
+      }
+    }
+  }
+}

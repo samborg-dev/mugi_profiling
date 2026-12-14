@@ -1,0 +1,8 @@
+1796831939 Loading model
+1796831957 baseline (unpatched) ppl 5.001630528687308 over 16 docs, input_hash fc8c87e14cf43344
+1796831957 Looping through configurations
+1796832237 reproduction check: exp(mean of first 4 batch losses) = 3.9108295166396467, committed 8-doc seed = 3.9108295166396467, delta 0
+1796832237 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'as_is', 'ppl': 5.02157209939187, 'gain_vs_as_is': '', 'paired_ci_low': '', 'paired_ci_high': '', 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 280.68}
+1796832511 {'exp_dim': 10, 'sm_anchor': 3, 'mode': 'shift_anchor3', 'ppl': 5.008072136301422, 'gain_vs_as_is': 0.013499963090447764, 'paired_ci_low': 0.006665767954495472, 'paired_ci_high': 0.021966790254965396, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 274.02}
+1796832512 Saving error tables to /u/sborges/orig_compare/near_zero_25115225/near_zero_real_error.csv and /u/sborges/orig_compare/near_zero_25115225/near_zero_real_error_rows.csv
+1796832512 Saving results to /u/sborges/orig_compare/near_zero_25115225/near_zero_ppl.csv and /u/sborges/orig_compare/near_zero_25115225/near_zero_stats.csv

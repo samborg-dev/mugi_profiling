@@ -1,0 +1,90 @@
+=====================================================
+Conda-Forge PyTorch 2.8 Environment Loaded Successfully!
+=====================================================
+
+To activate the environment:
+  conda activate base
+
+If 'conda activate' fails, use:
+  source $CONDA_PREFIX/etc/profile.d/conda.sh && conda activate base
+
+To verify PyTorch installation:
+  python -c "import torch; print(f'PyTorch {torch.__version__} CUDA:
+{torch.cuda.is_available()}')"
+
+Environment includes:
+  - PyTorch 2.8 with CUDA 12.8 support
+  - Scientific Python stack (numpy, scipy, pandas)
+  - ML libraries (transformers, lightning, timm)
+  - Cray PE integration with optimized MPI
+
+For Jupyter notebook support:
+  setup-kernel (creates Jupyter kernel for this environment)
+
+For distributed training, load:
+  module load aws-ofi-nccl/1.14.2
+
+Ready for single-node and distributed training!
+=====================================================
+
+python 3.11.13 torch 2.8.0+cu128 transformers 4.56.1
+NVIDIA H200, 143771 MiB
+...............................................                          [100%]
+47 passed in 2.96s
+pytest rc=0
+exp_dim 10 anchor 2 category counts on synthetic tensors: {'sm_above_lut': 42328, 'sm_below_slide': 146, 'sm_below_lut': 133, 'sm_above_slide_in_lut': 0, 'ffn_pos_above': 561, 'ffn_pos_below': 4190, 'ffn_neg_above': 568, 'ffn_neg_below': 4323, 'ffn_below_slide': 3536, 'ffn_above_slide_in_lut': 0}
+exp_dim 6 anchor 2 category counts on synthetic tensors: {'sm_above_lut': 42328, 'sm_below_slide': 0, 'sm_below_lut': 375, 'sm_above_slide_in_lut': 0, 'ffn_pos_above': 561, 'ffn_pos_below': 8946, 'ffn_neg_above': 568, 'ffn_neg_below': 9008, 'ffn_below_slide': 0, 'ffn_above_slide_in_lut': 0}
+exp_dim 10 anchor 3 category counts on synthetic tensors: {'sm_above_lut': 12492, 'sm_below_slide': 172, 'sm_below_lut': 139, 'sm_above_slide_in_lut': 0, 'ffn_pos_above': 561, 'ffn_pos_below': 4190, 'ffn_neg_above': 568, 'ffn_neg_below': 4323, 'ffn_below_slide': 3536, 'ffn_above_slide_in_lut': 0}
+self-check passed: as_is wrappers are bit-identical to the kernels; masked entries stay 0 in every mode; exact_all matches silu on out-of-range elements
+self_check rc=0
+1793 bf16 inputs in [-16, -2^-10] written to /u/sborges/orig_compare/near_zero_25115225/near_zero_error.csv
+x = -0.00099945068359375: exact 0.99900, anchor 2 0.96875, anchor 3 0.93750
+anchor 2: worst relative error for x in (-1/16, 0): -0.0303
+anchor 3: worst relative error for x in (-1/16, 0): -0.0616
+identical outputs for x in [-7.5, -1/16]: True
+sweep rc=0
+softmax [256, 4096] and silu [64, 11008] vectors written to /u/sborges/orig_compare/near_zero_25115225/golden_vectors_synthetic; both traces are bit-identical to the kernels
+vectors_synthetic rc=0
+Loading model
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:22<00:22, 22.13s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:29<00:00, 13.45s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:29<00:00, 14.75s/it]
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'allenai/c4' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+{'softmax_in': [256, 4096], 'softmax_full_shape': [2, 32, 4096, 4096], 'gemm_x': [64, 4096], 'gemm_w': [256, 4096], 'gemm_full_shapes': {'x': [2, 4096, 4096], 'w': [11008, 4096]}, 'silu_in': [64, 11008], 'silu_full_shape': [2, 4096, 11008]}
+ppl over 2 docs with the current kernel: 5.012920027866469
+Saved capture to /u/sborges/orig_compare/near_zero_25115225/capture_layer5.pt
+capture rc=0
+softmax [256, 4096] and silu [64, 11008] vectors written to /u/sborges/orig_compare/near_zero_25115225/golden_vectors_llama; both traces are bit-identical to the kernels
+vectors_llama rc=0
+1796831939 Loading model
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.32s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.54s/it]
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'allenai/c4' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+1796831957 baseline (unpatched) ppl 5.001630528687308 over 16 docs, input_hash fc8c87e14cf43344
+1796831957 Looping through configurations
+1796832237 reproduction check: exp(mean of first 4 batch losses) = 3.9108295166396467, committed 8-doc seed = 3.9108295166396467, delta 0
+1796832237 {'exp_dim': 10, 'sm_anchor': 2, 'mode': 'as_is', 'ppl': 5.02157209939187, 'gain_vs_as_is': '', 'paired_ci_low': '', 'paired_ci_high': '', 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 280.68}
+1796832511 {'exp_dim': 10, 'sm_anchor': 3, 'mode': 'shift_anchor3', 'ppl': 5.008072136301422, 'gain_vs_as_is': 0.013499963090447764, 'paired_ci_low': 0.006665767954495472, 'paired_ci_high': 0.021966790254965396, 'num_batches': 8, 'n_tokens': 65536, 'input_hash': 'fc8c87e14cf43344', 'wall_s': 274.02}
+1796832512 Saving error tables to /u/sborges/orig_compare/near_zero_25115225/near_zero_real_error.csv and /u/sborges/orig_compare/near_zero_25115225/near_zero_real_error_rows.csv
+1796832512 Saving results to /u/sborges/orig_compare/near_zero_25115225/near_zero_ppl.csv and /u/sborges/orig_compare/near_zero_25115225/near_zero_stats.csv
+diag rc=0
+1.5K	/u/sborges/orig_compare/near_zero_25115225/capture.log
+5.9M	/u/sborges/orig_compare/near_zero_25115225/capture_layer5.pt
+1.5K	/u/sborges/orig_compare/near_zero_25115225/code_commit.txt
+76M	/u/sborges/orig_compare/near_zero_25115225/golden_vectors_llama
+76M	/u/sborges/orig_compare/near_zero_25115225/golden_vectors_synthetic
+183K	/u/sborges/orig_compare/near_zero_25115225/near_zero_error.csv
+512	/u/sborges/orig_compare/near_zero_25115225/near_zero_error.log
+1.0K	/u/sborges/orig_compare/near_zero_25115225/near_zero_ppl.csv
+168K	/u/sborges/orig_compare/near_zero_25115225/near_zero_real_error.csv
+7.0K	/u/sborges/orig_compare/near_zero_25115225/near_zero_real_error_rows.csv
+55K	/u/sborges/orig_compare/near_zero_25115225/near_zero_stats.csv
+512	/u/sborges/orig_compare/near_zero_25115225/pytest.log
+1.5K	/u/sborges/orig_compare/near_zero_25115225/self_check.log
+512	/u/sborges/orig_compare/near_zero_25115225/steps.txt
+512	/u/sborges/orig_compare/near_zero_25115225/vectors_llama.log
+512	/u/sborges/orig_compare/near_zero_25115225/vectors_synthetic.log
+outputs in /u/sborges/orig_compare/near_zero_25115225
